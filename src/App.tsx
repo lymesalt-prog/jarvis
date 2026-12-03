@@ -352,6 +352,12 @@ function App() {
             {section === 'notes' && <NotesPage notes={notes} loading={dataLoading} onAdd={() => setNoteEditor('new')} onEdit={setNoteEditor} />}
           </div>
         </main>
+        <nav className="mobile-tabbar" aria-label="Quick navigation">
+          <button className={section === 'dashboard' ? 'mobile-tab active' : 'mobile-tab'} onClick={() => nav('dashboard')}><LayoutDashboard size={18} /><span>Today</span></button>
+          <button className={section === 'tasks' ? 'mobile-tab active' : 'mobile-tab'} onClick={() => nav('tasks')}><CheckCheck size={18} /><span>Tasks</span></button>
+          <button className={section === 'notes' ? 'mobile-tab active' : 'mobile-tab'} onClick={() => nav('notes')}><StickyNote size={18} /><span>Notes</span></button>
+          <button className="mobile-tab mobile-tab-add" onClick={() => section === 'notes' ? setNoteEditor('new') : setTaskEditor('new')}><Plus size={19} /><span>Add</span></button>
+        </nav>
         <footer className="app-footer"><span>MADE FOR YOUR EVERYDAY</span><span><span className="footer-dot" /> PRIVATE WORKSPACE</span></footer>
       </div>
 
@@ -386,7 +392,7 @@ function Dashboard({ displayName, tasks, pendingTasks, todayTasks, upcomingTasks
     <>
       <div className="welcome-row">
         <div><div className="eyebrow welcome-date"><Sun size={14} />{dateLabel.format(new Date())}</div><h1>{greeting()}, <span>{displayName.split(' ')[0]}.</span></h1><p>Here’s a little look at what’s on your mind today.</p></div>
-        <div className="welcome-art"><div className="welcome-art-glow" /><div className="welcome-sun"><Sun size={27} /></div><span className="art-dot dot-a" /><span className="art-dot dot-b" /><span className="art-dot dot-c" /><span className="art-caption">MAKE TODAY COUNT</span></div>
+        <div className="welcome-art"><div className="welcome-art-glow" /><div className="welcome-sun"><Sun size={27} /></div><span className="art-dot dot-a" /><span className="art-dot dot-b" /><span className="art-dot dot-c" /><span className="art-caption">MAKE TODAY COUNT</span><span className="art-status"><i /> SYSTEM ONLINE</span><span className="art-readout">J<span>·</span>01</span></div>
       </div>
 
       <div className="summary-grid">
